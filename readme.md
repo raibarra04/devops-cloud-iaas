@@ -1,22 +1,52 @@
-# Java-React Example
+# DevOps Cloud IaaS 
 
-An example of how to use JS frontend to consume an endpoint written in Java.
+This project uses a premade application to showcase how to create a server and deploy the application.
 
-## Frontend technologies
+## Purpose
 
-- [React](https://facebook.github.io/react/) - UI Library
-- [Redux](http://redux.js.org/) - State container
+Apply DevOps Skills
 
-## Additional information
+1. Create a remote server using a cloud provider.
+2. Configure that server for application requirements.
+3. Create Linux user on server to run application.
+4. Transfer local build Jar file to remote server.
+5. Deploy and run the build file on our remote server.
+6. Configure server firewall to allow inbound connections to port application is running on for TCP connections.
 
-This project is a part of a [presentation](https://docs.google.com/presentation/d/1-yZhsM43cyWWDVn6EUtK_wc39FAv-19_jwsKXlTe2o8/edit?usp=sharing)
+## Requirements
 
-Related projects:
+Ensure that Java 17 and Gradle 8.11 are installed on the remote server.
+These are the versions I used to successfully configure and run this application without error. 
+Using other versions may result in an incopatability between versions, resulting in a failure to build and deploy the application.
 
-- [react-intro](https://github.com/mendlik/react-intro) - Introduction to react and redux.
-- [java-webpack-example](https://github.com/mendlik/java-webpack-example) - Advanced example showing how to use a module bundler in  a Java project.
+## Build and copy file to remote
 
-Tip: [How to enable LiveReload in IntelliJ](http://stackoverflow.com/a/35895848/2284884)
+```gradle
+gradle build
+```
 
-<hr/>
-Original project can be found here: https://github.com/pmendelski/java-react-example 
+```bash
+scp <local jar file> <remote server>
+```
+
+## Start Application
+
+```java
+java -jar <.jar file>
+```
+
+Adding "&"  to the command will run the application in the background
+
+## Stop or Kill application
+
+[ctrl + c] will stop the application, but if you decided to run the application in the background with "&", there are some extra steps.
+
+Locate only running java apps
+```bash
+ps aux | grep java
+```
+
+Take the PID column of the running application(process)
+```bash
+kill <pid of your app>
+```
